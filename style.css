@@ -1,0 +1,423 @@
+
+    /* ============================================================
+      STEP 2 — CUSTOMIZE COLORS & FONTS
+      Edit the CSS variables below to match your brand palette.
+      --accent : the main pop color (default: electric cyan)
+      --bg     : page background
+      --fg     : primary text color
+    ============================================================ */
+    :root {
+      --accent:  #00f5d4;
+      --accent2: #7b2fff;
+      --bg:      #080810;
+      --bg2:     #0e0e1a;
+      --fg:      #f0f0f8;
+      --muted:   #7a7a9a;
+      --font-display: 'Bebas Neue', sans-serif;
+      --font-body:    'DM Sans', sans-serif;
+    }
+        /* Light Theme */
+.light-theme{
+  --accent: #0066ff;
+  --accent2: #7b2fff;
+  --bg: #f5f5f5;
+  --bg2: #ffffff;
+  --fg: #111111;
+  --muted: #555555;
+}
+#theme-toggle{
+  background: transparent;
+  border: none;
+  color: var(--fg);
+  font-size: 1.4rem;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#theme-toggle:hover{
+  color: var(--accent);
+  transform: rotate(20deg);
+}
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: var(--font-body);
+      font-weight: 300;
+      overflow-x: hidden;
+      cursor: none;
+    }
+
+
+    /* ── Custom cursor ── */
+    #cursor-dot {
+      width: 8px; height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9999;
+      transform: translate(-50%,-50%);
+      transition: transform .1s;
+    }
+    #cursor-ring {
+      width: 36px; height: 36px;
+      border: 1.5px solid var(--accent);
+      border-radius: 50%;
+      position: fixed; top: 0; left: 0;
+      pointer-events: none; z-index: 9998;
+      transform: translate(-50%,-50%);
+      transition: transform .12s, width .2s, height .2s, opacity .2s;
+      opacity: .6;
+    }
+    body:hover #cursor-ring { opacity: .6; }
+    a:hover ~ #cursor-ring, button:hover ~ #cursor-ring { width: 60px; height: 60px; }
+
+    /* ── Three.js canvas ── */
+    #bg-canvas {
+      position: fixed; inset: 0;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* ── Noise grain overlay ── */
+    body::after {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      z-index: 1;
+      pointer-events: none;
+      opacity: .35;
+    }
+
+    /* ── Layout ── */
+    main { position: relative; z-index: 2; }
+
+    section {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 6rem clamp(1.5rem, 8vw, 10rem);
+    }
+
+    /* ── Nav ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.6rem clamp(1.5rem, 8vw, 10rem);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,255,255,.04);
+    }
+    .nav-logo {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      letter-spacing: .08em;
+      color: var(--fg);
+      text-decoration: none;
+    }
+    .nav-logo span { color: var(--accent); }
+    .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+    .nav-links a {
+      text-decoration: none; color: var(--muted);
+      font-size: .85rem; letter-spacing: .12em; text-transform: uppercase;
+      transition: color .25s;
+      position: relative;
+    }
+    .nav-links a::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 1px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .3s;
+    }
+    .nav-links a:hover { color: var(--fg); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+
+    /* ── Hero section ── */
+    #hero { padding-top: 10rem; }
+
+    .hero-tag {
+      font-size: .78rem; letter-spacing: .2em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1.4rem;
+      opacity: 0; /* GSAP will fade this in */
+    }
+    .hero-headline {
+      font-family: var(--font-display);
+      font-size: clamp(4rem, 12vw, 11rem);
+      line-height: .95;
+      letter-spacing: .02em;
+      overflow: hidden;
+    }
+    .hero-headline span {
+      display: block;
+      transform: translateY(110%); /* GSAP slides these up */
+    }
+    .hero-sub {
+      margin-top: 2rem;
+      max-width: 520px;
+      color: var(--muted);
+      line-height: 1.75;
+      font-size: 1rem;
+      opacity: 0;
+    }
+    .hero-cta {
+      margin-top: 3rem;
+      display: flex; gap: 1.2rem; flex-wrap: wrap;
+      opacity: 0;
+    }
+    .btn {
+      padding: .9rem 2.2rem;
+      border-radius: 3px;
+      font-family: var(--font-body);
+      font-size: .88rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform .2s, box-shadow .2s;
+    }
+    .btn:hover { transform: translateY(-3px); }
+    .btn-primary {
+      background: var(--accent);
+      color: #000;
+      border: none;
+      font-weight: 500;
+      box-shadow: 0 0 24px rgba(0,245,212,.25);
+    }
+    .btn-primary:hover { box-shadow: 0 0 40px rgba(0,245,212,.45); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--fg);
+      border: 1px solid rgba(255,255,255,.2);
+    }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* scroll indicator */
+    .scroll-hint {
+      position: absolute; bottom: 2.5rem;
+      display: flex; flex-direction: column; align-items: center; gap: .5rem;
+      color: var(--muted); font-size: .72rem; letter-spacing: .15em;
+      text-transform: uppercase; opacity: 0;
+    }
+    .scroll-hint-line {
+      width: 1px; height: 52px;
+      background: linear-gradient(to bottom, var(--accent), transparent);
+      animation: scrollPulse 2s ease-in-out infinite;
+    }
+    @keyframes scrollPulse {
+      0%, 100% { opacity: .3; transform: scaleY(.6); transform-origin: top; }
+      50%       { opacity: 1;  transform: scaleY(1); }
+    }
+
+    /* ── About section ── */
+    #about { gap: 4rem; flex-direction: row; flex-wrap: wrap; align-items: center; }
+    .about-img-wrap {
+      flex: 0 0 clamp(220px, 28vw, 360px);
+      aspect-ratio: 3/4;
+      position: relative;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+    /* ============================================================
+      STEP 7 — ADD YOUR PHOTO
+      Replace the placeholder gradient with:
+        background: url('your-photo.jpg') center/cover no-repeat;
+    ============================================================ */
+    .about-img-wrap::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: linear-gradient(135deg, var(--accent2) 0%, var(--accent) 100%);
+      opacity: .18;
+    }
+    .about-img-placeholder {
+      width: 100%; height: 100%;
+      background: var(--bg2);
+      display: flex; align-items: center; justify-content: center;
+      font-family: var(--font-display);
+      font-size: 6rem; color: rgba(255,255,255,.06);
+    }
+    .about-body { flex: 1 1 300px; }
+    .section-eyebrow {
+      font-size: .75rem; letter-spacing: .25em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 1rem;
+    }
+    .section-title {
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 5vw, 4.5rem);
+      line-height: 1;
+      margin-bottom: 1.5rem;
+    }
+    .about-body p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+    /* Skills pills */
+    .skills-grid {
+      display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.8rem;
+    }
+    .skill-pill {
+      padding: .4rem 1rem;
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 100px;
+      font-size: 1rem;
+      color: var(--muted);
+      transition: border-color .25s, color .25s;
+    }
+    .skill-pill:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* ── Work / Projects section ── */
+    #work { gap: 3rem; }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      width: 100%;
+    }
+    .project-card {
+      background: var(--bg2);
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      transition: transform .35s, box-shadow .35s;
+      cursor: pointer;
+    }
+    .project-card:hover {
+      transform: translateY(-8px) scale(1.01);
+      box-shadow: 0 24px 60px rgba(0,0,0,.5), 0 0 0 1px rgba(0,245,212,.15);
+    }
+    .project-thumb {
+      height: 200px;
+      position: relative;
+      overflow: hidden;
+    }
+    /* ============================================================
+      STEP 8 — PROJECT THUMBNAILS
+      Replace the gradient on each .project-thumb with:
+        background: url('project1.jpg') center/cover no-repeat;
+      Or set unique classes per card and target them in CSS.
+    ============================================================ */
+    .project-thumb { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); }
+    .project-thumb-2 { background: linear-gradient(135deg, #1a0a2e, #2d1b4e, #4a1e8a); }
+    .project-thumb-3 { background: linear-gradient(135deg, #0a2e1a, #0f4a2d, #1e8a4a); }
+    .project-thumb::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--bg2));
+    }
+    .project-info { padding: 1.4rem; }
+    .project-tag {
+      font-size: .7rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: .5rem;
+    }
+    .project-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      margin-bottom: .5rem;
+    }
+    .project-desc { color: var(--muted); font-size: .85rem; line-height: 1.7; }
+    .project-links { display: flex; gap: 1rem; margin-top: 1rem; }
+    .project-link {
+      font-size: .78rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--fg); text-decoration: none;
+      border-bottom: 1px solid rgba(255,255,255,.15);
+      padding-bottom: 2px;
+      transition: color .2s, border-color .2s;
+    }
+    .project-link:hover { color: var(--accent); border-color: var(--accent); }
+
+    /* ── Experience section ── */
+    #experience { gap: 3rem; }
+    .timeline { width: 100%; position: relative; padding-left: 2.5rem; }
+    .timeline::before {
+      content: ''; position: absolute; left: 0; top: 0; bottom: 0;
+      width: 1px; background: rgba(255,255,255,.08);
+    }
+    .tl-item {
+      position: relative; margin-bottom: 3rem;
+      opacity: 0; transform: translateX(-20px); /* GSAP will reveal */
+    }
+    .tl-dot {
+      position: absolute; left: -2.85rem; top: .3rem;
+      width: 10px; height: 10px;
+      border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 14px var(--accent);
+    }
+    .tl-date { font-size: .75rem; color: var(--accent); letter-spacing: .15em; margin-bottom: .3rem; }
+    .tl-role { font-family: var(--font-display); font-size: 1.5rem; margin-bottom: .2rem; }
+    .tl-company { color: var(--muted); font-size: .88rem; margin-bottom: .7rem; }
+    .tl-body { color: var(--muted); font-size: .88rem; line-height: 1.75; max-width: 620px; }
+
+    /* ── Contact section ── */
+    #contact { align-items: flex-start; }
+    .contact-inner { max-width: 640px; }
+    .contact-email {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 5vw, 4rem);
+      color: var(--fg);
+      text-decoration: none;
+      display: inline-block;
+      position: relative;
+      margin: 1.5rem 0 2.5rem;
+      transition: color .3s;
+      z-index: 999;
+    }
+    .contact-email::after {
+      content: ''; position: absolute; bottom: -4px; left: 0; right: 0;
+      height: 2px; background: var(--accent);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform .4s;
+    }
+    .contact-email:hover { color: var(--accent); }
+    .contact-email:hover::after { transform: scaleX(1); }
+    .social-links { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    .social-link {
+      font-size: .8rem; letter-spacing: .14em; text-transform: uppercase;
+      color: var(--muted); text-decoration: none;
+      transition: color .25s;
+    }
+    .social-link:hover { color: var(--accent); }
+
+    /* ── Footer ── */
+    footer {
+      position: relative; z-index: 2;
+      padding: 2rem clamp(1.5rem, 8vw, 10rem);
+      border-top: 1px solid rgba(255,255,255,.05);
+      display: flex; justify-content: space-between; align-items: center;
+      color: var(--muted); font-size: .78rem;
+      flex-wrap: wrap; gap: 1rem;
+    }
+
+    /* ── Loading screen ── */
+    #loader {
+      position: fixed; inset: 0; z-index: 1000;
+      background: var(--bg);
+      display: flex; align-items: center; justify-content: center;
+      flex-direction: column; gap: 1.5rem;
+    }
+    .loader-text {
+      font-family: var(--font-display);
+      font-size: 4rem;
+      letter-spacing: .06em;
+      color: var(--fg);
+    }
+    .loader-bar-wrap {
+      width: 200px; height: 2px;
+      background: rgba(255,255,255,.08); border-radius: 2px;
+    }
+    .loader-bar {
+      height: 100%; width: 0%;
+      background: var(--accent);
+      border-radius: 2px;
+      transition: width .05s linear;
+    }
+    .loader-pct {
+      font-size: .75rem; letter-spacing: .2em;
+      color: var(--muted);
+    }
+
+    /* ── GSAP hidden classes ── */
+    .reveal-up { opacity: 0; transform: translateY(40px); }
+  

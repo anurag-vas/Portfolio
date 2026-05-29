@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+    STEP 1 — CHANGE PAGE TITLE
+    Replace "Your Name | Portfolio" with your actual name.
+  ============================================================ -->
+  <title>Your Name | Portfolio</title>
+
+  <!-- Google Fonts — feel free to swap these in STEP 2 below -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/remixicon@4.9.0/fonts/remixicon.css" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <!-- Loading Screen -->
+  <div id="loader">
+    <!-- STEP 1 (also here): change the loader name -->
+    <div class="loader-text">AV</div>
+    <div class="loader-bar-wrap">
+      <div class="loader-bar" id="loader-bar"></div>
+    </div>
+    <div class="loader-pct" id="loader-pct">0%</div>
+  </div>
+
+  <!-- Custom cursor -->
+  <div id="cursor-dot"></div>
+  <div id="cursor-ring"></div>
+
+  <!-- Three.js canvas -->
+  <canvas id="bg-canvas"></canvas>
+
+  <!-- Nav ============================================================
+    STEP 3 — UPDATE NAV LOGO & LINKS
+    - Change "YN" to your initials.
+    - Add/remove <li> items to match your sections.
+  ============================================================ -->
+  <nav id="navbar">
+    <a href="#hero" class="nav-logo">A<span>V</span></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <button id="theme-toggle">
+      <i class="ri-moon-line"></i>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ════════════════════════════════════
+      HERO SECTION
+      STEP 4 — FILL IN YOUR HERO COPY
+      - hero-tag  : short descriptor, e.g. "Full-Stack Developer"
+      - Line 1/2  : your name split across two spans
+      - hero-sub  : one or two sentence bio
+      - btn links : update href="#work" or href="#contact" as needed
+    ════════════════════════════════════ -->
+    <section id="hero">
+      <p class="hero-tag">Frontend Developer &amp; Creative Coder</p>
+
+      <h1 class="hero-headline">
+        <span>Anurag</span>
+        <span>Vasisht</span>
+      </h1>
+
+      <p class="hero-sub">
+        I design and build expressive digital experiences that live at the
+        intersection of code, motion, and thoughtful UI. Based in India.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">See My Work</a>
+        <a href="#contact" class="btn btn-ghost">Get In Touch</a>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="scroll-hint" style="left: clamp(1.5rem, 8vw, 10rem);">
+        <span>Scroll</span>
+        <div class="scroll-hint-line"></div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+      ABOUT SECTION
+      STEP 5 — WRITE YOUR BIO & SKILLS
+      - Replace the two <p> paragraphs with your own bio.
+      - Edit the skill pills list.
+      - STEP 7 (in CSS above): swap the photo placeholder.
+    ════════════════════════════════════ -->
+    <section id="about">
+      <div class="about-img-wrap reveal-up">
+        <img src="./tempFileForShare_20260529-183035.jpg" alt="Your Name"
+          style="width:100%;height:100%;object-fit:cover" />
+        <div class="about-img-placeholder">✦</div>
+      </div>
+
+      <div class="about-body">
+        <p class="section-eyebrow">Who I Am</p>
+        <h2 class="section-title reveal-up">Crafting<br />Digital<br />Realities</h2>
+
+        <p class="reveal-up">
+          Hey, I'm <strong style="color:var(--fg);font-weight:500">Anurag</strong> — a developer with
+          experience in building high-performance web applications and interactive 3D
+          experiences. I love turning complex problems into elegant, pixel-perfect solutions.
+        </p>
+        <p class="reveal-up">
+          When I'm not coding, you'll find me playing Cricket.
+        </p>
+
+        <!-- STEP 5b: edit or add skill pills -->
+        <div class="skills-grid">
+          <span class="skill-pill">React</span>
+          <span class="skill-pill">Three.js</span>
+          <span class="skill-pill">Responsive Web</span>
+          <span class="skill-pill">GSAP</span>
+          <span class="skill-pill">CSS</span>
+          <span class="skill-pill">Javascript</span>
+          <span class="skill-pill">Figma</span>
+          <span class="skill-pill">HTML</span>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+      WORK / PROJECTS SECTION
+      STEP 6 — ADD YOUR PROJECTS
+      For each project card:
+        - .project-tag  : tech stack / category
+        - .project-title: project name
+        - .project-desc : one-line description
+        - href in .project-link: live URL & GitHub URL
+      To add more cards, duplicate a .project-card block.
+    ════════════════════════════════════ -->
+    <section id="work">
+      <div>
+        <p class="section-eyebrow">Selected Work</p>
+        <h2 class="section-title reveal-up">Projects</h2>
+      </div>
+
+      <div class="projects-grid">
+
+        <!-- Project Card 1 -->
+        <div class="project-card reveal-up">
+          <div class="project-thumb" style="background:linear-gradient(135deg,#1a1a2e,#16213e,#0f3460);">
+            <!-- Optional: <img src="thumb1.jpg" style="width:100%;height:100%;object-fit:cover" /> -->
+          </div>
+          <div class="project-info">
+            <p class="project-tag">React · Three.js · GSAP</p>
+            <h3 class="project-title">Project One</h3>
+            <p class="project-desc">A brief description of what this project does and the problem it solves.</p>
+            <div class="project-links">
+              <a href="https://your-live-url.com" target="_blank" class="project-link">Live ↗</a>
+              <a href="https://github.com/you/repo" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 2 -->
+        <div class="project-card reveal-up">
+          <div class="project-thumb project-thumb-2"></div>
+          <div class="project-info">
+            <p class="project-tag">Node.js · PostgreSQL</p>
+            <h3 class="project-title">Project Two</h3>
+            <p class="project-desc">A brief description of what this project does and the problem it solves.</p>
+            <div class="project-links">
+              <a href="https://your-live-url.com" target="_blank" class="project-link">Live ↗</a>
+              <a href="https://github.com/you/repo" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project Card 3 -->
+        <div class="project-card reveal-up">
+          <div class="project-thumb project-thumb-3"></div>
+          <div class="project-info">
+            <p class="project-tag">Python · ML</p>
+            <h3 class="project-title">Project Three</h3>
+            <p class="project-desc">A brief description of what this project does and the problem it solves.</p>
+            <div class="project-links">
+              <a href="https://your-live-url.com" target="_blank" class="project-link">Live ↗</a>
+              <a href="https://github.com/you/repo" target="_blank" class="project-link">GitHub ↗</a>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /projects-grid -->
+    </section>
+
+
+    <!-- ════════════════════════════════════
+      EXPERIENCE SECTION
+      STEP 9 — ADD YOUR WORK HISTORY
+      Duplicate .tl-item blocks for each role.
+      Fields: date range · job title · company · description
+    ════════════════════════════════════ -->
+    <section id="experience">
+      <div>
+        <p class="section-eyebrow">Career</p>
+        <h2 class="section-title reveal-up">Education</h2>
+      </div>
+
+      <div class="timeline">
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-date">2022-2025</p>
+          <h3 class="tl-role">Btech</h3>
+          <p class="tl-company">Computer Science Engineering</p>
+          <p class="tl-body">
+            Kurukshetra University (UIET-KUK)
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-date">2019-2021</p>
+          <h3 class="tl-role">Diploma</h3>
+          <p class="tl-company">Electrical Engg.</p>
+          <p class="tl-body">
+            Maharishi Kashyap Goverment Polytechnic
+          </p>
+        </div>
+
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <p class="tl-date">2019-2019</p>
+          <h3 class="tl-role">Class 12</h3>
+          <p class="tl-company"><Non-Medical></Non-Medical></p>
+          <p class="tl-body">
+            Guru Gobind Singh Public School
+          </p>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- ════════════════════════════════════
+      CONTACT SECTION
+      STEP 10 — UPDATE CONTACT DETAILS
+      - Replace the mailto: email address
+      - Add/edit social links
+    ════════════════════════════════════ -->
+    <section id="contact">
+      <div class="contact-inner">
+        <p class="section-eyebrow">Click to Connect</p>
+        <h2 class="section-title reveal-up">Lets Work </h2>
+        <a href="https://mail.google.com/mail/?view=cm&fs=1&to=anuragvasisht189@gmail.com" target="_blank"
+          class="contact-email">Mail Here
+
+        </a>
+
+        <!-- STEP 10b: add/remove social platforms -->
+        <div class="social-links">
+          <a href="https://github.com/anurag-vas" target="_blank" class="social-link">GitHub<i
+              class="ri-github-fill"></i></a>
+          <a href="https://www.instagram.com/anurag_vasisht" target="_blank" class="social-link">Instagram<i
+              class="ri-instagram-line"></i></a>
+          <a href="https://www.facebook.com/profile.php?id=100080153721677" target="_blank"
+            class="social-link">Facebook<i class="ri-facebook-circle-fill"></i></a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer ============================================================
+    STEP 11 — UPDATE FOOTER
+    Change the name and year.
+  ============================================================ -->
+  <footer>
+    <span>© 2026 Anurag Vasisht</span>
+    <span>Designed &amp; built with ♥ using GSAP + Three.js</span>
+  </footer>
+
+
+  <!-- ════════════════════════════════════════════════════════════
+    SCRIPTS
+    Load order matters:
+      1. Three.js
+      2. GSAP + ScrollTrigger
+      3. Our init code
+  ════════════════════════════════════════════════════════════ -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+  <script src="script.js"></script>
+
+</body>
+
+</html>
